@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Toaster } from "sonner";
 
 import { Navbar } from "./components/layout/Navbar";
 import { Footer } from "./components/layout/Footer";
@@ -15,10 +16,12 @@ import ScrollToTop from "./components/ScrollToTop";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Checkout from "./pages/Checkout";
+import PaymentResult from "./pages/PaymentResult";
 
 export default function App() {
   return (
     <BrowserRouter>
+      <Toaster position="top-right" richColors />
       <ScrollToTop />
       <CartProvider>
         <WishlistProvider>
@@ -30,6 +33,22 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/checkout" element={<Checkout />} />
+            <Route
+              path="/order-confirmation/:orderId"
+              element={<PaymentResult mode="cod" />}
+            />
+            <Route
+              path="/payment/khalti/callback"
+              element={<PaymentResult mode="khalti" />}
+            />
+            <Route
+              path="/payment/esewa/success/:orderId"
+              element={<PaymentResult mode="esewa-success" />}
+            />
+            <Route
+              path="/payment/esewa/failure/:orderId"
+              element={<PaymentResult mode="esewa-failure" />}
+            />
           </Routes>
           <Footer />
           <Wishlist />
