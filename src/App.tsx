@@ -17,6 +17,7 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Checkout from "./pages/Checkout";
 import PaymentResult from "./pages/PaymentResult";
+import { ShoppingAssistant } from "./components/chat/ShoppingAssistant";
 
 export default function App() {
   return (
@@ -53,6 +54,7 @@ export default function App() {
           <Footer />
           <Wishlist />
           <Cart />
+          <ShoppingAssistant />
         </WishlistProvider>
       </CartProvider>
     </BrowserRouter>
