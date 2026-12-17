@@ -18,8 +18,7 @@ const BASE_API_ORIGIN = (
 
 const DEFAULT_SUGGESTIONS = [
   "Do you have copper Ganesh statues?",
-  "Show me Buddha statues under Rs. 10,000",
-  "What is the difference between copper and brass?",
+  "Show me Buddha statues!",
   "Do you offer delivery?",
   "Tell me about your handicraft manufacturing process",
 ];
@@ -46,9 +45,9 @@ export function ShoppingAssistant() {
 
   const suggestions = activeProductId
     ? [
-        "What are the dimensions of this statue?",
-        ...DEFAULT_SUGGESTIONS.slice(0, 3),
-      ]
+      "What are the dimensions of this statue?",
+      ...DEFAULT_SUGGESTIONS.slice(0, 3),
+    ]
     : DEFAULT_SUGGESTIONS;
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -106,18 +105,16 @@ export function ShoppingAssistant() {
             {messages.map((msg) => (
               <div
                 key={msg.id}
-                className={`flex flex-col ${
-                  msg.role === "user" ? "items-end" : "items-start"
-                }`}
+                className={`flex flex-col ${msg.role === "user" ? "items-end" : "items-start"
+                  }`}
               >
                 <div
-                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap shadow-sm ${
-                    msg.role === "user"
+                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap shadow-sm ${msg.role === "user"
                       ? "bg-yellow-500 text-black font-medium rounded-br-sm"
                       : msg.isError
                         ? "bg-red-50 text-red-700 border border-red-200 rounded-bl-sm flex items-start gap-2"
                         : "bg-white text-gray-800 border border-gray-200 rounded-bl-sm"
-                  }`}
+                    }`}
                 >
                   {msg.isError && (
                     <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
@@ -161,11 +158,10 @@ export function ShoppingAssistant() {
                                 NPR {product.price.toLocaleString()}
                               </span>
                               <span
-                                className={`text-[10px] px-1.5 py-0.5 rounded-full font-medium ${
-                                  product.quantity > 0
+                                className={`text-[10px] px-1.5 py-0.5 rounded-full font-medium ${product.quantity > 0
                                     ? "bg-green-100 text-green-700"
                                     : "bg-red-100 text-red-600"
-                                }`}
+                                  }`}
                               >
                                 {product.quantity > 0
                                   ? "In Stock"

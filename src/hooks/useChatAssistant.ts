@@ -30,7 +30,7 @@ const WELCOME_MESSAGE: ChatMessage = {
   id: "welcome",
   role: "assistant",
   content:
-    "Namaste! Welcome to Shrestha Handicraft. Ask me about our handcrafted copper & bronze statues, prices, dimensions, stock, or store policies (in English or Nepali).",
+    "Namaste! Welcome to Shrestha Handicraft. Ask me about our handcrafted copper & bronze statues, prices, dimensions, stock, or store policies.",
 };
 
 export function useChatAssistant() {
